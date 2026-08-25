@@ -13,13 +13,17 @@ connectDB();
 
 app.use(express.json());
 app.use(cors());
-app.get('/', (req, res)=>{
+app.get('/', (req, res) => {
   res.send('GET request received');
 })
 
 
 app.use("/api/v1", auth);
 app.use("/api/v2", list);
-app.listen(3000, () => {
-  console.log('Server is running on port 3000');
-});
+if (!process.env.VERCEL) {
+  app.listen(3000, () => {
+    console.log('Server is running on port 3000');
+  });
+}
+
+module.exports = app;
